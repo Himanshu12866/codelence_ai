@@ -20,9 +20,15 @@ const envSchema = z.object({
 
   GEMINI_API_KEY: z.string().optional(),
 
-  GEMINI_CHAT_MODEL: z.string().optional(),
+  GEMINI_CHAT_MODEL: z.string().min(1),
 
   GEMINI_EMBEDDING_MODEL: z.string().optional(),
+  GEMINI_EMBEDDING_DIMENSIONS: z.coerce
+  .number()
+  .int()
+  .min(1)
+  .max(3072)
+  .default(768),
 
   GITHUB_TOKEN: z.string().optional(),
 

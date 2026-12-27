@@ -299,3 +299,27 @@ export const unlinkUserRepository = async (
 
   return result.rowCount > 0;
 };
+
+// Update repository embedding status
+export const updateRepositoryEmbeddingStatus = async (
+  client,
+  repositoryId,
+  status,
+  errorMessage = null
+) => {
+  const result = await client.query(
+    `
+      UPDATE repositories
+      SET
+        status = $2,
+        indexing_error = $3,
+        error_message = $3,
+        updated_at = NOW()
+      WHERE id = $1
+      RETURNING id, status, indexing_error
+    `,
+    [repositoryId, status, errorMessage]
+  );
+
+  return result.rows[0] || null;
+};
