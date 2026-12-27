@@ -23,6 +23,17 @@ import { repositoryUrlSchema } from "../validators/repository.validator.js";
 import { searchRepository } from "../controllers/repository.controller.js";
 
 import { codeSearchSchema } from "../validators/codeSearch.validator.js";
+import {
+  create,
+  list,
+  getMessages,
+  chat,
+} from "../controllers/chat.controller.js";
+
+import {
+  createConversationSchema,
+  chatMessageSchema,
+} from "../validators/chat.validator.js";
 const router = Router();
 
 const previewLimiter = rateLimit({
@@ -82,5 +93,31 @@ router.post(
   validate(codeSearchSchema),
   searchRepository,
 );
+// Conversation routes
+router.post(
+  "/:id/conversations",
+  validateUUIDParams("id"),
+  validate(createConversationSchema),
+  create
+);
 
+router.get(
+  "/:id/conversations",
+  validateUUIDParams("id"),
+  list
+);
+
+router.get(
+  "/:id/conversations/:conversationId/messages",
+  validateUUIDParams("id", "conversationId"),
+  getMessages
+);
+
+// RAG chat
+router.post(
+  "/:id/chat",
+  validateUUIDParams("id"),
+  validate(chatMessageSchema),
+  chat
+);
 export default router;
