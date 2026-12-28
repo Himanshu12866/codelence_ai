@@ -2,10 +2,7 @@ import app from "./app.js";
 
 import { env } from "./config/env.js";
 
-import {
-  connectDB,
-  closeDB,
-} from "./config/db.js";
+import { connectDB, closeDB } from "./config/db.js";
 
 let server;
 

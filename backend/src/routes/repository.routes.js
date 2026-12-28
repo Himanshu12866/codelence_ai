@@ -34,6 +34,18 @@ import {
   createConversationSchema,
   chatMessageSchema,
 } from "../validators/chat.validator.js";
+
+import {
+  createRepositoryCodeReview,
+  getRepositoryCodeReviewList,
+  getRepositoryCodeReviewDetails,
+} from "../controllers/codeReview.controller.js";
+
+import {
+  createCodeReviewSchema,
+  getCodeReviewsSchema,
+} from "../validators/codeReview.validator.js";
+
 const router = Router();
 
 const previewLimiter = rateLimit({
@@ -98,19 +110,15 @@ router.post(
   "/:id/conversations",
   validateUUIDParams("id"),
   validate(createConversationSchema),
-  create
+  create,
 );
 
-router.get(
-  "/:id/conversations",
-  validateUUIDParams("id"),
-  list
-);
+router.get("/:id/conversations", validateUUIDParams("id"), list);
 
 router.get(
   "/:id/conversations/:conversationId/messages",
   validateUUIDParams("id", "conversationId"),
-  getMessages
+  getMessages,
 );
 
 // RAG chat
@@ -118,6 +126,27 @@ router.post(
   "/:id/chat",
   validateUUIDParams("id"),
   validate(chatMessageSchema),
-  chat
+  chat,
 );
+
+router.post(
+  "/:id/reviews",
+  validateUUIDParams("id"),
+  validate(createCodeReviewSchema),
+  createRepositoryCodeReview,
+);
+
+router.get(
+  "/:id/reviews",
+  validateUUIDParams("id"),
+  validate(getCodeReviewsSchema, "query"),
+  getRepositoryCodeReviewList,
+);
+
+router.get(
+  "/:id/reviews/:reviewId",
+  validateUUIDParams("id", "reviewId"),
+  getRepositoryCodeReviewDetails,
+);
+
 export default router;

@@ -12,9 +12,7 @@ import {
   notFoundHandler,
 } from "./middleware/error.middleware.js";
 
-import {
-  globalLimiter,
-} from "./middleware/rateLimit.middleware.js";
+import { globalLimiter } from "./middleware/rateLimit.middleware.js";
 
 const app = express();
 
@@ -35,20 +33,10 @@ app.use(
     origin: env.CLIENT_URL,
     credentials: true,
 
-    methods: [
-      "GET",
-      "POST",
-      "PUT",
-      "PATCH",
-      "DELETE",
-      "OPTIONS",
-    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-    ],
-  })
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
 );
 
 // Request parsing
@@ -58,7 +46,7 @@ app.use(
   express.urlencoded({
     extended: true,
     limit: "1mb",
-  })
+  }),
 );
 
 app.use(cookieParser());
