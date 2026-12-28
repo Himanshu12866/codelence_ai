@@ -323,3 +323,30 @@ export const updateRepositoryEmbeddingStatus = async (
 
   return result.rows[0] || null;
 };
+
+
+export const findRepositorySourceFiles = async (
+  userId,
+  repositoryId
+) => {
+  const result = await query(
+    `SELECT
+       rf.id,
+       rf.path,
+       rf.filename,
+       rf.extension,
+       rf.language,
+       rf.content,
+       rf.size_bytes,
+       rf.total_lines
+     FROM repository_files rf
+     INNER JOIN user_repositories ur
+       ON ur.repository_id = rf.repository_id
+     WHERE ur.user_id = $1
+       AND rf.repository_id = $2
+     ORDER BY rf.path ASC`,
+    [userId, repositoryId]
+  );
+
+  return result.rows;
+};

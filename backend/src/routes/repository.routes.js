@@ -46,6 +46,13 @@ import {
   getCodeReviewsSchema,
 } from "../validators/codeReview.validator.js";
 
+import {
+  createRepositoryArchitecture,
+  getRepositoryArchitectureDetails,
+} from "../controllers/architecture.controller.js";
+
+import { architectureSchema } from "../validators/architecture.validator.js";
+
 const router = Router();
 
 const previewLimiter = rateLimit({
@@ -147,6 +154,19 @@ router.get(
   "/:id/reviews/:reviewId",
   validateUUIDParams("id", "reviewId"),
   getRepositoryCodeReviewDetails,
+);
+
+router.post(
+  "/:id/architecture",
+  validateUUIDParams("id"),
+  validate(architectureSchema),
+  createRepositoryArchitecture,
+);
+
+router.get(
+  "/:id/architecture",
+  validateUUIDParams("id"),
+  getRepositoryArchitectureDetails,
 );
 
 export default router;
